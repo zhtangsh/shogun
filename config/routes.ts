@@ -50,6 +50,32 @@ export default [
     ],
   },
   {
+    path: '/futureTradeAnalysis',
+    name: 'futureTradeAnalysis',
+    icon: 'lineChart',
+    routes: [
+      {
+        path: '/futureTradeAnalysis',
+        redirect: '/futureTradeAnalysis/strategyPnl',
+      },
+      {
+        path: '/futureTradeAnalysis/strategyPnl',
+        name: 'strategyPnl',
+        component: './FutureTradeAnalysis/FutureStrategyPnlOverview',
+      },
+      {
+        path: '/futureTradeAnalysis/futureNameCodePnl',
+        name: 'futureNameCodePnl',
+        component: './FutureTradeAnalysis/FutureNameCodePnlQuery',
+      },
+      {
+        path: '/futureTradeAnalysis/futureNameCodeExposure',
+        name: 'futureNameCodeExposure',
+        component: './FutureTradeAnalysis/FutureNameCodeExposureQuery',
+      },
+    ],
+  },
+  {
     path: '/admin',
     name: 'admin',
     icon: 'crown',

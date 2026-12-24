@@ -1,6 +1,12 @@
-VERSION=$(cat package.json | grep version | head -1 | awk -F= "{ print $2 }" | sed 's/[version:,\",]//g' | tr -d '[[:space:]]')
-SHORT_SHA=$(git rev-parse --short HEAD)
+#!/usr/bin/env bash
+set -euo pipefail
+
+version=$(node -p "require('./package.json').version")
+short_sha=$(git rev-parse --short HEAD)
+image="zhtangsh/shogun:${version}.${short_sha}"
+
+yarn install --frozen-lockfile --non-interactive
 yarn build
-echo "build image zhtangsh/shogun:$VERSION.$SHORT_SHA"
-docker build . -t zhtangsh/shogun:$VERSION.$SHORT_SHA
-docker push zhtangsh/shogun:$VERSION.$SHORT_SHA
+printf 'Building %s\n' "$image"
+docker build . -t "$image"
+docker push "$image"
